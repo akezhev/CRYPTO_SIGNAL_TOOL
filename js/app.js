@@ -56,13 +56,13 @@ const CONFIG = {
   fearGreed: { intervalMs: 5 * 60 * 1000, neutralFallback: 50 },
   scoring: {
     weights: {
-      rsi: 20,
+      rsi: 15,
       macd: 20,
       ema: 20,
       cvd: 20,
       bb: 10,
-      volume: 20,
-      poc: 20,
+      volume: 15,
+      poc: 30,
       nw: 15,
     },
     gradations: {
