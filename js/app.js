@@ -313,7 +313,7 @@ class SoundManager {
       gain.gain.setValueAtTime(0.3, this._audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(
         0.01,
-        this._audioCtx.currentTime + 0.2,
+        this._audioCtx.currentTime + 0.2
       );
       osc.start(this._audioCtx.currentTime);
       osc.stop(this._audioCtx.currentTime + 0.2);
@@ -342,7 +342,7 @@ class SoundManager {
     this.play(signalType, asset, confidence);
     this._intervals.set(
       key,
-      setInterval(() => this.play(signalType, asset, confidence), 10000),
+      setInterval(() => this.play(signalType, asset, confidence), 10000)
     );
   }
   stopRepeating(asset) {
@@ -508,12 +508,12 @@ class DataLoader {
           istr === "1h"
             ? 3600
             : istr === "15m"
-              ? 900
-              : istr === "2h"
-                ? 7200
-                : istr === "4h"
-                  ? 14400
-                  : 86400;
+            ? 900
+            : istr === "2h"
+            ? 7200
+            : istr === "4h"
+            ? 14400
+            : 86400;
         return `${ex.url}/${s}/candles?granularity=${g}`;
       }
       case "htx":
@@ -651,7 +651,7 @@ class IndicatorCalculator {
       closes,
       CONFIG.indicators.macdFast,
       CONFIG.indicators.macdSlow,
-      CONFIG.indicators.macdSignal,
+      CONFIG.indicators.macdSignal
     );
     const hist = macd.histogram;
     const currentHist = hist.length ? hist[hist.length - 1] : 0;
@@ -687,7 +687,7 @@ class IndicatorCalculator {
     const bb = this._bb(
       closes,
       CONFIG.indicators.bbPeriod,
-      CONFIG.indicators.bbStdDev,
+      CONFIG.indicators.bbStdDev
     );
     const bbUpper = bb.upper.length
       ? bb.upper[bb.upper.length - 1]
@@ -830,8 +830,8 @@ class IndicatorCalculator {
         ch > 0
           ? vol * (ch / candles[i - 1].close)
           : ch < 0
-            ? -vol * (Math.abs(ch) / candles[i - 1].close)
-            : 0;
+          ? -vol * (Math.abs(ch) / candles[i - 1].close)
+          : 0;
       cum += delta;
       cvd.push(cum);
     }
@@ -994,10 +994,10 @@ class SignalGenerator {
           h > 0 && ind.macdLine > ind.macdSignal
             ? "bullish"
             : h < 0 && ind.macdLine < ind.macdSignal
-              ? "bearish"
-              : h > ind.macdPrevHist
-                ? "growing"
-                : "falling",
+            ? "bearish"
+            : h > ind.macdPrevHist
+            ? "growing"
+            : "falling",
       };
     }
 
@@ -1039,8 +1039,8 @@ class SignalGenerator {
           ind.cvd > ind.cvdPrev
             ? "rising"
             : ind.cvd < ind.cvdPrev
-              ? "falling"
-              : "flat",
+            ? "falling"
+            : "flat",
       };
     }
 
@@ -1063,10 +1063,10 @@ class SignalGenerator {
           c < ind.bbLower
             ? "below-lower"
             : c > ind.bbUpper
-              ? "above-upper"
-              : c > ind.bbMiddle
-                ? "above-middle"
-                : "below-middle",
+            ? "above-upper"
+            : c > ind.bbMiddle
+            ? "above-middle"
+            : "below-middle",
         squeeze: ind.bbWidth < 0.1,
       };
     }
@@ -1190,7 +1190,7 @@ class SignalGenerator {
       sellRaw,
       ind.trendStrength,
       ind.bbWidth,
-      totalW,
+      totalW
     );
 
     return {
@@ -1468,7 +1468,7 @@ class WSManager {
       .join("/");
     try {
       this.ws = new WebSocket(
-        `wss://stream.binance.com:9443/stream?streams=${streams}`,
+        `wss://stream.binance.com:9443/stream?streams=${streams}`
       );
       this.ws.onopen = () => {
         this.connected = true;
@@ -1733,16 +1733,16 @@ class MarketStateWidget {
     const t = await Promise.allSettled([
       this._fetchJSON("https://api.coingecko.com/api/v3/global"),
       this._fetchJSON(
-        "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=24h",
+        "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=24h"
       ),
       this._fetchJSON(
-        "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
+        "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT"
       ),
       this._fetchJSON(
-        "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1h&limit=24",
+        "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1h&limit=24"
       ),
       this._fetchJSON(
-        "https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=1h&limit=1",
+        "https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=1h&limit=1"
       ),
     ]);
     const g = t[0].status === "fulfilled" ? t[0].value : {};
@@ -1810,14 +1810,14 @@ class MarketStateWidget {
     if (!coins || coins.length < 10) return 50;
     const top50 = coins.slice(0, 50);
     const b = top50.filter(
-      (x) => (x.price_change_percentage_24h || 0) > btcCh,
+      (x) => (x.price_change_percentage_24h || 0) > btcCh
     ).length;
     return this._clamp((b / top50.length) * 100, 0, 100);
   }
   _normGainers(coins) {
     if (!coins || !coins.length) return 50;
     const u = coins.filter(
-      (x) => (x.price_change_percentage_24h || 0) > 0,
+      (x) => (x.price_change_percentage_24h || 0) > 0
     ).length;
     return this._clamp((u / coins.length) * 100, 0, 100);
   }
@@ -1826,22 +1826,22 @@ class MarketStateWidget {
     const liquidity = Math.round(
       this._normVolume(m.totalVolume) * w.liquidity.volume +
         this._normMcap(m.totalMcap) * w.liquidity.mcap +
-        this._normVolatility(m.mcapChange24h) * w.liquidity.volatility,
+        this._normVolatility(m.mcapChange24h) * w.liquidity.volatility
     );
     const leverage = Math.round(
       this._normFunding(m.fundingRate) * w.leverage.funding +
         this._normOI(m.oiHist) * w.leverage.oi +
-        this._normLS(m.lsRatio) * w.leverage.lsRatio,
+        this._normLS(m.lsRatio) * w.leverage.lsRatio
     );
     const breadth = Math.round(
       this._normDominance(m.btcDominance) * w.breadth.dominance +
         this._normAltseason(m.btcChange24h, m.topCoins) * w.breadth.altseason +
-        this._normGainers(m.topCoins) * w.breadth.gainers,
+        this._normGainers(m.topCoins) * w.breadth.gainers
     );
     const macro = Math.round(
       liquidity * w.macro.liquidity +
         leverage * w.macro.leverage +
-        breadth * w.macro.breadth,
+        breadth * w.macro.breadth
     );
     return { liquidity, leverage, breadth, macro };
   }
@@ -1860,7 +1860,7 @@ class MarketStateWidget {
     try {
       localStorage.setItem(
         this.cfg.cacheKey,
-        JSON.stringify({ ts: Date.now(), data: d }),
+        JSON.stringify({ ts: Date.now(), data: d })
       );
     } catch {}
   }
@@ -1940,7 +1940,7 @@ class MarketStateWidget {
                 <span class="ms-row-label">${l}</span>
                 <div class="ms-bar-track"><div class="ms-bar-fill ms-blue"></div></div>
                 <span class="ms-bar-value">--</span>
-              </div>`,
+              </div>`
               )
               .join("")}
           </div>
@@ -1976,10 +1976,14 @@ class MarketStateWidget {
       <div class="ms-row">
         <span class="ms-row-label">${r.label}</span>
         <div class="ms-bar-track">
-          <div class="ms-bar-fill ${this._scoreClass(r.val)}" style="width:${r.val}%"></div>
+          <div class="ms-bar-fill ${this._scoreClass(r.val)}" style="width:${
+          r.val
+        }%"></div>
         </div>
-        <span class="ms-bar-value" style="color:${this._scoreColor(r.val)};">${r.val}</span>
-      </div>`,
+        <span class="ms-bar-value" style="color:${this._scoreColor(r.val)};">${
+          r.val
+        }</span>
+      </div>`
       )
       .join("");
     const fundPct = (data.fundingRate * 100).toFixed(4);
@@ -1996,7 +2000,9 @@ class MarketStateWidget {
           <div class="ms-panel-header">
             <div class="ms-panel-title">Состояние рынка</div>
             <div class="ms-panel-macro">
-              <span class="ms-panel-macro-value" style="color:${mInfo.color};">${s.macro}</span>
+              <span class="ms-panel-macro-value" style="color:${
+                mInfo.color
+              };">${s.macro}</span>
               <span class="ms-panel-macro-label">${mInfo.label}</span>
             </div>
           </div>
@@ -2006,13 +2012,19 @@ class MarketStateWidget {
             <div class="ms-detail"><span>Long/Short</span><span class="ms-detail-val ${lsCls}">${lsStr}</span></div>
             <div class="ms-detail"><span>BTC Dom</span><span class="ms-detail-val">${btcDom}%</span></div>
             <div class="ms-detail"><span>MCap 24h</span><span class="ms-detail-val ${mcCls}">${mc}%</span></div>
-            <div class="ms-detail"><span>Объём 24h</span><span class="ms-detail-val">$${this._fmtNum(data.totalVolume)}</span></div>
-            <div class="ms-detail"><span>Капитализация</span><span class="ms-detail-val">$${this._fmtNum(data.totalMcap)}</span></div>
+            <div class="ms-detail"><span>Объём 24h</span><span class="ms-detail-val">$${this._fmtNum(
+              data.totalVolume
+            )}</span></div>
+            <div class="ms-detail"><span>Капитализация</span><span class="ms-detail-val">$${this._fmtNum(
+              data.totalMcap
+            )}</span></div>
           </div>
           <div class="ms-panel-footer">
             <div class="ms-panel-update">
               <span class="ms-dot" id="ms-status-dot"></span>
-              <span id="ms-update-time">${this._fmtTime(data.ts || Date.now())}</span>
+              <span id="ms-update-time">${this._fmtTime(
+                data.ts || Date.now()
+              )}</span>
             </div>
             <button class="ms-refresh-btn" id="ms-refresh-btn" type="button">↻ Обновить</button>
             <button class="ms-docs-btn" id="ms-docs-btn" type="button">ДОКУМЕНТАЦИЯ<span class="ms-compact-arrow ms-docs-arrow">▼</span></button>
@@ -2165,23 +2177,59 @@ class TFGuidePanel {
       <div class="doc-card doc-card-extended" data-tf="${tf}">
         <div class="tf-name">${g.icon} ${g.name}</div>
         ${g.tagline ? `<div class="tf-tagline">${g.tagline}</div>` : ""}
-        ${g.description ? `<div class="doc-section doc-section-desc">${g.description}</div>` : ""}
-        ${g.entryDescription ? `<div class="doc-section doc-section-entry">${g.entryDescription}</div>` : ""}
-        ${g.waitDescription ? `<div class="doc-section doc-section-wait">${g.waitDescription}</div>` : ""}
+        ${
+          g.description
+            ? `<div class="doc-section doc-section-desc">${g.description}</div>`
+            : ""
+        }
+        ${
+          g.entryDescription
+            ? `<div class="doc-section doc-section-entry">${g.entryDescription}</div>`
+            : ""
+        }
+        ${
+          g.waitDescription
+            ? `<div class="doc-section doc-section-wait">${g.waitDescription}</div>`
+            : ""
+        }
         <div class="doc-section doc-section-actions">
-          <div style="margin:4px 0; font-size:11px;"><span class="action-buy">▲ BUY:</span> ${g.action.BUY}</div>
-          <div style="margin:4px 0; font-size:11px;"><span class="action-sell">▼ SELL:</span> ${g.action.SELL}</div>
-          <div style="margin:4px 0; font-size:11px;"><span class="action-wait">⏸️ WAIT:</span> ${g.action.WAIT}</div>
+          <div style="margin:4px 0; font-size:11px;"><span class="action-buy">▲ BUY:</span> ${
+            g.action.BUY
+          }</div>
+          <div style="margin:4px 0; font-size:11px;"><span class="action-sell">▼ SELL:</span> ${
+            g.action.SELL
+          }</div>
+          <div style="margin:4px 0; font-size:11px;"><span class="action-wait">⏸️ WAIT:</span> ${
+            g.action.WAIT
+          }</div>
         </div>
         <div class="doc-section doc-section-params">
-          <div><span class="risk-label">Риск:</span> <span class="risk-value">${g.risk}</span></div>
-          <div><span class="risk-label">Плечо:</span> <span class="risk-value" style="color:#fbbf24;">${g.leverage}</span></div>
-          <div><span class="risk-label">Размер:</span> <span class="risk-value">${g.positionSize}</span></div>
-          <div><span class="risk-label">Стоп:</span> <span class="risk-value" style="color:#f87171;">${g.stopLoss}</span></div>
-          <div><span class="risk-label">Профит:</span> <span class="risk-value" style="color:#34d399;">${g.takeProfit}</span></div>
-          ${g.holdTime ? `<div><span class="risk-label">Удержание:</span> <span class="risk-value">${g.holdTime}</span></div>` : ""}
+          <div><span class="risk-label">Риск:</span> <span class="risk-value">${
+            g.risk
+          }</span></div>
+          <div><span class="risk-label">Плечо:</span> <span class="risk-value" style="color:#fbbf24;">${
+            g.leverage
+          }</span></div>
+          <div><span class="risk-label">Размер:</span> <span class="risk-value">${
+            g.positionSize
+          }</span></div>
+          <div><span class="risk-label">Стоп:</span> <span class="risk-value" style="color:#f87171;">${
+            g.stopLoss
+          }</span></div>
+          <div><span class="risk-label">Профит:</span> <span class="risk-value" style="color:#34d399;">${
+            g.takeProfit
+          }</span></div>
+          ${
+            g.holdTime
+              ? `<div><span class="risk-label">Удержание:</span> <span class="risk-value">${g.holdTime}</span></div>`
+              : ""
+          }
         </div>
-        ${g.proTip ? `<div class="doc-section doc-section-tip">💡 <b>Совет профи:</b> ${g.proTip}</div>` : ""}
+        ${
+          g.proTip
+            ? `<div class="doc-section doc-section-tip">💡 <b>Совет профи:</b> ${g.proTip}</div>`
+            : ""
+        }
       </div>`;
   }
 }
@@ -2240,7 +2288,7 @@ class UIRenderer {
                 <div class="indicator-bar-fill neutral" style="width:0%"></div>
               </div>
               <span class="ind-value neutral">--</span>
-            </div>`,
+            </div>`
             )
             .join("")}
         </div>
@@ -2264,7 +2312,7 @@ class UIRenderer {
         <div class="card-footer">
           <span class="tf-signal">--</span>
         </div>
-      </div>`,
+      </div>`
       )
       .join("");
 
@@ -2299,7 +2347,14 @@ class UIRenderer {
               <div class="tf-guide-panel-body" id="tf-guide-body"></div>
             </div>
           </div>
-          ${CONFIG.timeframes.map((tf) => `<button class="tf-btn ${tf === CONFIG.defaultTF ? "active" : ""}" data-tf="${tf}">${tf}</button>`).join("")}
+          ${CONFIG.timeframes
+            .map(
+              (tf) =>
+                `<button class="tf-btn ${
+                  tf === CONFIG.defaultTF ? "active" : ""
+                }" data-tf="${tf}">${tf}</button>`
+            )
+            .join("")}
           <div class="signal-count-item">⚡ <span id="signal-count">0</span> сигналов</div>
           <div class="fng-widget" id="fngWidget">
             <span class="fng-label">СТРАХ & ЖАДНОСТЬ</span>
@@ -2332,7 +2387,9 @@ class UIRenderer {
           <div class="footer-stat">💾 <span id="cache-status">Кэш</span></div>
           <div class="footer-stat"><span id="connection-info">WebSocket</span></div>
           <div class="footer-stat"><span id="history-status">История</span></div>
-          <div class="footer-stat">⚡<span id="asset-count">${CONFIG.assets.length} активов</span></div>
+          <div class="footer-stat">⚡<span id="asset-count">${
+            CONFIG.assets.length
+          } активов</span></div>
         </div>
 
         <div class="docs-wrapper">
@@ -2355,23 +2412,59 @@ class UIRenderer {
         <div class="doc-card doc-card-extended" data-tf="${tf}">
           <div class="tf-name">${g.icon} ${g.name}</div>
           ${g.tagline ? `<div class="tf-tagline">${g.tagline}</div>` : ""}
-          ${g.description ? `<div class="doc-section doc-section-desc">${g.description}</div>` : ""}
-          ${g.entryDescription ? `<div class="doc-section doc-section-entry">${g.entryDescription}</div>` : ""}
-          ${g.waitDescription ? `<div class="doc-section doc-section-wait">${g.waitDescription}</div>` : ""}
+          ${
+            g.description
+              ? `<div class="doc-section doc-section-desc">${g.description}</div>`
+              : ""
+          }
+          ${
+            g.entryDescription
+              ? `<div class="doc-section doc-section-entry">${g.entryDescription}</div>`
+              : ""
+          }
+          ${
+            g.waitDescription
+              ? `<div class="doc-section doc-section-wait">${g.waitDescription}</div>`
+              : ""
+          }
           <div class="doc-section doc-section-actions">
-            <div style="margin:4px 0; font-size:11px;"><span class="action-buy">▲ BUY:</span> ${g.action.BUY}</div>
-            <div style="margin:4px 0; font-size:11px;"><span class="action-sell">🔻 SELL:</span> ${g.action.SELL}</div>
-            <div style="margin:4px 0; font-size:11px;"><span class="action-wait">⏸️ WAIT:</span> ${g.action.WAIT}</div>
+            <div style="margin:4px 0; font-size:11px;"><span class="action-buy">▲ BUY:</span> ${
+              g.action.BUY
+            }</div>
+            <div style="margin:4px 0; font-size:11px;"><span class="action-sell">🔻 SELL:</span> ${
+              g.action.SELL
+            }</div>
+            <div style="margin:4px 0; font-size:11px;"><span class="action-wait">⏸️ WAIT:</span> ${
+              g.action.WAIT
+            }</div>
           </div>
           <div class="doc-section doc-section-params">
-            <div><span class="risk-label">Риск:</span> <span class="risk-value">${g.risk}</span></div>
-            <div><span class="risk-label">Плечо:</span> <span class="risk-value" style="color:#fbbf24;">${g.leverage}</span></div>
-            <div><span class="risk-label">Размер:</span> <span class="risk-value">${g.positionSize}</span></div>
-            <div><span class="risk-label">Стоп:</span> <span class="risk-value" style="color:#f87171;">${g.stopLoss}</span></div>
-            <div><span class="risk-label">Профит:</span> <span class="risk-value" style="color:#34d399;">${g.takeProfit}</span></div>
-            ${g.holdTime ? `<div><span class="risk-label">Удержание:</span> <span class="risk-value">${g.holdTime}</span></div>` : ""}
+            <div><span class="risk-label">Риск:</span> <span class="risk-value">${
+              g.risk
+            }</span></div>
+            <div><span class="risk-label">Плечо:</span> <span class="risk-value" style="color:#fbbf24;">${
+              g.leverage
+            }</span></div>
+            <div><span class="risk-label">Размер:</span> <span class="risk-value">${
+              g.positionSize
+            }</span></div>
+            <div><span class="risk-label">Стоп:</span> <span class="risk-value" style="color:#f87171;">${
+              g.stopLoss
+            }</span></div>
+            <div><span class="risk-label">Профит:</span> <span class="risk-value" style="color:#34d399;">${
+              g.takeProfit
+            }</span></div>
+            ${
+              g.holdTime
+                ? `<div><span class="risk-label">Удержание:</span> <span class="risk-value">${g.holdTime}</span></div>`
+                : ""
+            }
           </div>
-          ${g.proTip ? `<div class="doc-section doc-section-tip">💡 <b>Совет профи:</b> ${g.proTip}</div>` : ""}
+          ${
+            g.proTip
+              ? `<div class="doc-section doc-section-tip">💡 <b>Совет профи:</b> ${g.proTip}</div>`
+              : ""
+          }
         </div>`;
       })
       .join("");
@@ -2405,7 +2498,9 @@ class UIRenderer {
         Bollinger — вес ${w.bb} → ${pct("bb")}%<br>
         Volume — вес ${w.volume} → ${pct("volume")}%<br>
         POC — вес ${w.poc} → ${pct("poc")}%<br>
-        NW Env — вес ${w.nw} → ${pct("nw")}% <em style="color:#64748b;">(endpoint, non-repainting)</em>
+        NW Env — вес ${w.nw} → ${pct(
+      "nw"
+    )}% <em style="color:#64748b;">(endpoint, non-repainting)</em>
       </span>
       <br>
       <span><b>Nadaraya-Watson Envelope:</b> контр-трендовый сигнал на пересечении полос (kernel regression, h=8, mult=3, window=500).</span>
@@ -2452,8 +2547,12 @@ class UIRenderer {
       this.el.soundToggle.addEventListener("click", () => {
         if (this.soundManager) {
           const en = this.soundManager.toggle();
-          this.el.soundToggle.className = `sound-toggle ${en ? "active" : "muted"}`;
-          this.el.soundToggle.innerHTML = `${en ? "🔊" : "🔇"}<span class="sound-label">${en ? "Вкл" : "Выкл"}</span>`;
+          this.el.soundToggle.className = `sound-toggle ${
+            en ? "active" : "muted"
+          }`;
+          this.el.soundToggle.innerHTML = `${
+            en ? "🔊" : "🔇"
+          }<span class="sound-label">${en ? "Вкл" : "Выкл"}</span>`;
         }
       });
     }
@@ -2506,16 +2605,16 @@ class UIRenderer {
         c >= 75
           ? "#34d399"
           : c >= 60
-            ? "#fbbf24"
-            : c >= 45
-              ? "#f59e0b"
-              : "#475569";
+          ? "#fbbf24"
+          : c >= 45
+          ? "#f59e0b"
+          : "#475569";
     }
 
     this._updateIndicators(
       card,
       signal.indicatorScores,
-      signal.indicatorStates,
+      signal.indicatorStates
     );
     this._updateActions(card, signal.actionProbabilities);
     this._updateBadgeAndGlow(card, dispDir, signal.confidence);
@@ -2586,8 +2685,8 @@ class UIRenderer {
       const barCls = cls.includes("bullish")
         ? "bullish"
         : cls.includes("bearish")
-          ? "bearish"
-          : "neutral";
+        ? "bearish"
+        : "neutral";
       barFill.classList.remove("neutral", "bullish", "bearish");
       barFill.classList.add(barCls);
       barFill.style.width = `${normalizedPct}%`;
@@ -2635,7 +2734,9 @@ class UIRenderer {
       case "cvd":
         return `CVD: ${s.value} (${s.bias})`;
       case "bb":
-        return `BB width: ${s.width}, pos: ${s.position}${s.squeeze ? ", SQUEEZE" : ""}`;
+        return `BB width: ${s.width}, pos: ${s.position}${
+          s.squeeze ? ", SQUEEZE" : ""
+        }`;
       case "volume":
         return `Volume ratio: ${s.ratio}x${s.spike ? " 🔥 SPIKE" : ""}`;
       case "poc":
@@ -2674,7 +2775,7 @@ class UIRenderer {
       "sell-70",
       "sell-75",
       "sell-80",
-      "neutral",
+      "neutral"
     );
     if (badge) {
       badge.className = "signal-strength-badge";
@@ -2753,20 +2854,36 @@ class UIRenderer {
         <div class="trade-card">
           <div class="trade-info">
             <div class="trade-asset">${x.asset}</div>
-            <div class="trade-detail"><span class="trade-direction-badge ${cls}">${dir}</span> conf: ${x.confidence}%</div>
-            <div class="trade-detail">$${x.entryPrice.toFixed(2)} → $${x.exitPrice.toFixed(2)}</div>
+            <div class="trade-detail"><span class="trade-direction-badge ${cls}">${dir}</span> conf: ${
+          x.confidence
+        }%</div>
+            <div class="trade-detail">$${x.entryPrice.toFixed(
+              2
+            )} → $${x.exitPrice.toFixed(2)}</div>
             <div class="trade-time">${date}</div>
           </div>
           <div class="trade-result">
             <div class="trade-profit ${w ? "positive" : "negative"}">${p}</div>
-            <div style="font-size:10px;color:#64748b;">${(x.profitPercent >= 0 ? "+" : "") + x.profitPercent.toFixed(2)}%</div>
-            <div style="font-size:8px;color:#475569;margin-top:2px;">${x.exitReason === "take_profit" ? "✅ TP" : x.exitReason === "stop_loss" ? "🛑 SL" : x.exitReason === "reverse_signal" ? "🔄 REV" : "⏱️ TO"}</div>
+            <div style="font-size:10px;color:#64748b;">${
+              (x.profitPercent >= 0 ? "+" : "") + x.profitPercent.toFixed(2)
+            }%</div>
+            <div style="font-size:8px;color:#475569;margin-top:2px;">${
+              x.exitReason === "take_profit"
+                ? "✅ TP"
+                : x.exitReason === "stop_loss"
+                ? "🛑 SL"
+                : x.exitReason === "reverse_signal"
+                ? "🔄 REV"
+                : "⏱️ TO"
+            }</div>
           </div>
         </div>`;
       })
       .join("");
     if (t.length > 20)
-      g.innerHTML += `<div style="grid-column:1/-1;text-align:center;color:#475569;font-size:11px;padding:8px;">+ ${t.length - 20} more...</div>`;
+      g.innerHTML += `<div style="grid-column:1/-1;text-align:center;color:#475569;font-size:11px;padding:8px;">+ ${
+        t.length - 20
+      } more...</div>`;
   }
   _updateStatsUI() {
     const s = this.stats;
@@ -2847,7 +2964,7 @@ class App {
     this._updateInterval = setInterval(() => this._generateSignals(), 120000);
     setInterval(
       () => this.ui.setLastUpdate(new Date().toLocaleTimeString()),
-      30000,
+      30000
     );
     console.log("✅ App init");
     window.__app = this;
@@ -2861,7 +2978,7 @@ class App {
       const candles = await this.dataLoader.fetchCandles(
         CONFIG.symbolMap[asset],
         tf,
-        CONFIG.historyCandles,
+        CONFIG.historyCandles
       );
       if (candles && candles.length) {
         this.marketData.set(asset, candles);
@@ -2903,7 +3020,7 @@ class App {
     const k = data.k,
       sym = data.s;
     const asset = Object.keys(CONFIG.symbolMap).find(
-      (a) => CONFIG.symbolMap[a] === sym,
+      (a) => CONFIG.symbolMap[a] === sym
     );
     if (!asset || !CONFIG.assets.includes(asset)) return;
     if (!this.marketData.has(asset)) this.marketData.set(asset, []);
@@ -2973,7 +3090,7 @@ class App {
       const c = await this.dataLoader.fetchCandles(
         CONFIG.symbolMap[asset],
         this.currentTF,
-        CONFIG.historyCandles,
+        CONFIG.historyCandles
       );
       if (c && c.length) {
         this.marketData.set(asset, c);
@@ -3000,3 +3117,132 @@ document.addEventListener("DOMContentLoaded", () => {
   app.init();
   window.__app = app;
 });
+
+// ============================================================
+//  LONG / SHORT RATIO — Binance Futures
+//  Отдельный модуль: обновляет L/S% в карточках каждые 30 сек
+// ============================================================
+class LongShortRatioManager {
+  constructor(assets, symbolMap, intervalMs = 30000) {
+    this.assets = assets;
+    this.symbolMap = symbolMap;
+    this.intervalMs = intervalMs;
+    this._data = new Map();
+    this._timer = null;
+    this._onUpdate = null;
+    this._abort = null;
+  }
+
+  start(onUpdate) {
+    this._onUpdate = onUpdate;
+    this._abort = new AbortController();
+    this._fetchAll();
+    this._timer = setInterval(() => this._fetchAll(), this.intervalMs);
+  }
+
+  stop() {
+    if (this._timer) clearInterval(this._timer);
+    if (this._abort) this._abort.abort();
+    this._timer = null;
+    this._abort = null;
+  }
+
+  async _fetchAll() {
+    const tasks = this.assets.map((asset) => this._fetchOne(asset));
+    await Promise.allSettled(tasks);
+    if (this._onUpdate) this._onUpdate(this._data);
+  }
+
+  async _fetchOne(asset) {
+    const symbol = this.symbolMap[asset];
+    if (!symbol) return;
+    try {
+      const url = `https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=${symbol}&period=1h&limit=1`;
+      const r = await fetch(url, { signal: this._abort?.signal });
+      if (!r.ok) return;
+      const list = await r.json();
+      if (!Array.isArray(list) || !list.length) return;
+      const item = list[0];
+      const long = parseFloat(item.longAccount);
+      const short = parseFloat(item.shortAccount);
+      if (!Number.isFinite(long) || !Number.isFinite(short)) return;
+      this._data.set(asset, {
+        long: Math.round(long * 100),
+        short: Math.round(short * 100),
+        ratio: parseFloat(item.longShortRatio) || 0,
+      });
+    } catch (e) {
+      /* silent */
+    }
+  }
+}
+
+// Хук: добавляет L/S в каждую карточку после первой генерации сигналов.
+// Работает с существующим App — без изменения его кода.
+(function attachLongShort() {
+  const tryAttach = () => {
+    if (!window.__app) return setTimeout(tryAttach, 200);
+    const app = window.__app;
+    if (app._lsAttached) return;
+
+    // Инжект CSS (если style.css не обновляли вручную)
+    if (!document.getElementById("ls-inline-style")) {
+      const st = document.createElement("style");
+      st.id = "ls-inline-style";
+      st.textContent = `
+        .ls-indicator{position:absolute;left:13px;right:13px;bottom:2px;
+          display:flex;align-items:center;gap:5px;height:10px;
+          font-size:8px;font-weight:700;letter-spacing:.2px;line-height:1;
+          pointer-events:none;z-index:2;font-variant-numeric:tabular-nums;opacity:.95;}
+        .ls-long{color:#34d399;min-width:32px;}
+        .ls-short{color:#f87171;min-width:32px;text-align:right;}
+        .ls-bar{flex:1;height:3px;background:rgba(255,255,255,0.06);
+          border-radius:2px;overflow:hidden;display:flex;}
+        .ls-fill{height:100%;width:50%;transition:width .5s ease,background .4s ease;
+          background:linear-gradient(90deg,#34d399,#f87171);}
+      `;
+      document.head.appendChild(st);
+    }
+
+    // Менеджер + обновление
+    app._lsManager = new LongShortRatioManager(
+      CONFIG.assets,
+      CONFIG.symbolMap,
+      30000
+    );
+    app._lsManager.start((data) => {
+      for (const [asset, ls] of data) {
+        const card = document.querySelector(
+          `.signal-card[data-asset="${asset}"]`
+        );
+        if (!card) continue;
+
+        let el = card.querySelector(".ls-indicator");
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "ls-indicator";
+          el.dataset.ls = asset;
+          el.innerHTML =
+            '<span class="ls-long">L --%</span>' +
+            '<div class="ls-bar"><div class="ls-fill" style="width:50%"></div></div>' +
+            '<span class="ls-short">S --%</span>';
+          card.appendChild(el);
+        }
+        const longEl = el.querySelector(".ls-long");
+        const shortEl = el.querySelector(".ls-short");
+        const fillEl = el.querySelector(".ls-fill");
+        longEl.textContent = `L ${ls.long}%`;
+        shortEl.textContent = `S ${ls.short}%`;
+        fillEl.style.width = `${ls.long}%`;
+        if (ls.long >= 60)
+          fillEl.style.background = "linear-gradient(90deg,#059669,#10b981)";
+        else if (ls.short >= 60)
+          fillEl.style.background = "linear-gradient(90deg,#ef4444,#dc2626)";
+        else fillEl.style.background = "linear-gradient(90deg,#34d399,#f87171)";
+      }
+    });
+
+    app._lsAttached = true;
+  };
+  tryAttach();
+})();

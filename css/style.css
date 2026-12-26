@@ -19,12 +19,7 @@ body {
   justify-content: center;
   align-items: flex-start;
   min-height: 100vh;
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     sans-serif;
   padding: 20px;
   margin: 0;
@@ -40,20 +35,14 @@ body {
    WIDGET CORE STYLES
 ============================================================ */
 .crypto-signal-widget {
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     sans-serif;
   background: rgba(16, 24, 40, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-radius: 24px;
   padding: 24px;
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.8),
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
   border: 1px solid #00d4ff;
   color: #e2e8f0;
@@ -76,31 +65,19 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-shadow:
-    0 0 5px #ff005e,
-    0 0 10px #ff005e,
-    0 0 20px #ff005e,
-    0 0 40px #ff005e,
-    0 0 80px #ff005e;
+  text-shadow: 0 0 5px #ff005e, 0 0 10px #ff005e, 0 0 20px #ff005e,
+    0 0 40px #ff005e, 0 0 80px #ff005e;
   animation: glow 1.5s infinite alternate;
 }
 
 @keyframes glow {
   0% {
-    text-shadow:
-      0 0 5px #ff005e,
-      0 0 10px #ff005e,
-      0 0 20px #ff005e,
-      0 0 40px #ff005e,
-      0 0 80px #ff005e;
+    text-shadow: 0 0 5px #ff005e, 0 0 10px #ff005e, 0 0 20px #ff005e,
+      0 0 40px #ff005e, 0 0 80px #ff005e;
   }
   100% {
-    text-shadow:
-      0 0 10px #00d4ff,
-      0 0 20px #00d4ff,
-      0 0 40px #00d4ff,
-      0 0 80px #00d4ff,
-      0 0 160px #00d4ff;
+    text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 40px #00d4ff,
+      0 0 80px #00d4ff, 0 0 160px #00d4ff;
   }
 }
 
@@ -284,9 +261,7 @@ body {
   border-radius: 50%;
   font-size: 22px;
   color: rgb(66, 179, 250);
-  transition:
-    transform 0.25s ease,
-    background 0.2s ease;
+  transition: transform 0.25s ease, background 0.2s ease;
   font-family: inherit;
 }
 
@@ -310,21 +285,16 @@ body {
   background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
   border: 1px solid rgb(66, 179, 250);
   border-radius: 12px;
-  box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.55),
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55),
     0 0 0 1px rgba(255, 255, 255, 0.03);
   color: #e2e8f0;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
   transform: translateX(8px) scale(0.98);
   pointer-events: none;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
-    visibility 0s linear 0.2s;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 }
 
 .tf-guide-panel::-webkit-scrollbar {
@@ -344,10 +314,7 @@ body {
   visibility: visible;
   transform: translateX(0) scale(1);
   pointer-events: auto;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
-    visibility 0s;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
 }
 
 .tf-guide-panel-header {
@@ -373,9 +340,7 @@ body {
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 4px;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
   font-family: inherit;
   line-height: 1;
   flex-shrink: 0;
@@ -543,9 +508,7 @@ body {
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
   font-family: inherit;
 }
 
@@ -626,20 +589,14 @@ body {
   opacity: 0;
   visibility: hidden;
   transform: translateX(-8px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
-    visibility 0s linear 0.2s;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 }
 
 .ms-dropdown-wrap.ms-open {
   opacity: 1;
   visibility: visible;
   transform: translateX(0);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
-    visibility 0s;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
 }
 
 .ms-dropdown-wrap > .ms-panel,
@@ -654,12 +611,10 @@ body {
   background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
   border: 1px solid rgb(66, 179, 250);
   border-radius: 12px;
-  box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.55),
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55),
     0 0 0 1px rgba(255, 255, 255, 0.03);
   color: #e2e8f0;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .ms-panel-header {
@@ -738,9 +693,7 @@ body {
 .ms-bar-fill {
   height: 100%;
   border-radius: 4px;
-  transition:
-    width 0.6s ease,
-    background-color 0.4s ease;
+  transition: width 0.6s ease, background-color 0.4s ease;
   width: 0%;
 }
 
@@ -887,12 +840,10 @@ body {
   background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
   border: 1px solid rgb(66, 179, 250);
   border-radius: 12px;
-  box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.55),
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55),
     0 0 0 1px rgba(255, 255, 255, 0.03);
   color: #e2e8f0;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   display: none;
 }
 
@@ -2003,4 +1954,64 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================================
+   LONG / SHORT INLINE INDICATOR
+   Абсолютно позиционирован в padding-bottom карточки (13px).
+   НЕ влияет на размеры и layout карточки.
+============================================================ */
+.ls-indicator {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 10px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 2;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.95;
+}
+.ls-long {
+  color: #34d399;
+  min-width: 32px;
+}
+.ls-short {
+  color: #f87171;
+  min-width: 32px;
+  text-align: right;
+}
+.ls-bar {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+}
+.ls-fill {
+  height: 100%;
+  width: 50%;
+  transition: width 0.5s ease, background 0.4s ease;
+  background: linear-gradient(90deg, #34d399, #f87171);
+}
+
+@media (max-width: 640px) {
+  .ls-indicator {
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    font-size: 7px;
+  }
+  .ls-long,
+  .ls-short {
+    min-width: 28px;
+  }
 }
